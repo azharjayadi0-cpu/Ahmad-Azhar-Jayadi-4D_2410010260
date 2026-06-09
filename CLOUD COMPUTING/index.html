@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStore - Top Up Digital Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">GameStore</div>
+        <button class="cart-btn" onclick="toggleModal('cartModal')">
+            🛒 Keranjang (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Top Up Game Favoritmu dengan Cepat & Aman</h1>
+            <p>Pusat layanan top up untuk Steam, HoYoverse, Riot Games, hingga Roblox. Proses instan 24/7.</p>
+            <a href="#katalog-produk" class="btn-hero">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <div class="container" id="katalog-produk">
+        <h3 class="section-title">Katalog Produk</h3>
+        <div class="products-grid" id="product-list">
+            </div>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-btn" onclick="toggleModal('cartModal')">&times;</button>
+            </div>
+            <div id="cart-items">
+                <p>Keranjang Anda masih kosong.</p>
+            </div>
+            <div class="total-section">
+                Total: Rp <span id="cart-total">0</span>
+            </div>
+            <button class="btn-block btn-primary" onclick="proceedToCheckout()">Lanjut ke Pembayaran</button>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Detail Pembayaran</h2>
+                <button class="close-btn" onclick="toggleModal('checkoutModal')">&times;</button>
+            </div>
+            <form class="checkout-form" id="payment-form" onsubmit="processPayment(event)">
+                <input type="text" id="username" placeholder="Nama Lengkap / User ID Game" required>
+                <input type="email" id="email" placeholder="Email untuk Pengiriman Invoice/Kode" required>
+                <select required>
+                    <option value="">Pilih Metode Pembayaran</option>
+                    <option value="qris">QRIS / E-Wallet (DANA, GoPay)</option>
+                    <option value="transfer">Transfer Bank (Virtual Account)</option>
+                </select>
+                <div class="total-section">
+                    Total Bayar: Rp <span id="checkout-total">0</span>
+                </div>
+                <button type="submit" class="btn-block btn-accent">Bayar Sekarang</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
